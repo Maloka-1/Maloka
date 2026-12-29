@@ -258,16 +258,6 @@
     }
     .ending-sign { margin-top: 24px; text-align: left; font-family: 'Aref Ruqaa', serif; font-size: 1.58rem; font-weight: 700; color: #8c1424; line-height: 1.85; }
 
-    .finale-trigger-wrap { margin-top: 30px; padding-top: 22px; border-top: 1px dashed rgba(140, 20, 36, 0.28); display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .finale-btn {
-      width: 68px; height: 68px; border-radius: 50%; border: 2px solid rgba(197, 155, 95, 0.85);
-      background: radial-gradient(circle at 35% 30%, #fff0cf 0%, #d4a660 45%, #875922 100%);
-      color: #2c1009; font-size: 1.8rem; cursor: pointer; box-shadow: 0 12px 26px rgba(120, 20, 35, 0.26), 0 0 24px rgba(212, 166, 96, 0.45);
-      transition: transform 0.28s ease;
-    }
-    .finale-btn:hover { transform: scale(1.08); }
-    .finale-label { font-family: 'Aref Ruqaa', serif; font-size: 1.25rem; font-weight: 700; color: #7d192b; }
-
     .proposal-overlay {
       position: fixed; inset: 0; background: rgba(7, 3, 2, 0.9); backdrop-filter: blur(14px);
       display: flex; align-items: center; justify-content: center; z-index: 800; opacity: 0; pointer-events: none; transition: opacity 0.45s ease; padding: 20px;
@@ -372,7 +362,7 @@
   <div class="particles-layer" id="particlesLayer" aria-hidden="true"></div>
 
   <div class="wrap">
-    <div class="couple-banner" id="coupleBanner" onclick="handleBannerClick(event)" aria-label="Mostafa and Malak">
+    <div class="couple-banner" id="coupleBanner" onclick="handleBannerClick()" aria-label="Mostafa and Malak">
       <span class="name">Mostafa</span>
       <span class="ring">💍</span>
       <span class="name">Malak</span>
@@ -385,7 +375,7 @@
         <div class="envelope">
           <div class="flap"></div>
           <div class="pocket"></div>
-          <button type="button" class="wax-seal-wrap" id="waxSeal" onclick="askPassword(event)" aria-label="Malokty">
+          <button type="button" class="wax-seal-wrap" id="waxSeal" onclick="askPassword()" aria-label="Malokty">
             <span class="wax-seal-inner">
               <span class="wax-seal-text">Malokty</span>
             </span>
@@ -465,11 +455,6 @@
             <div class="ending-sign">
               <div>من بابا صاصا</div>
               <div>بحبك يا ملك 🤍</div>
-            </div>
-
-            <div class="finale-trigger-wrap">
-              <button type="button" class="finale-btn" onclick="openCardDirect()" aria-label="اضغطي هنا">💐</button>
-              <div class="finale-label">اضغطي هنا</div>
             </div>
           </div>
         </article>
@@ -759,18 +744,6 @@
         stage.classList.remove('active');
         card.classList.add('show');
       }, 2520));
-    }
-
-    function openCardDirect() {
-      clearAssemblyTimers();
-      const overlay = document.getElementById('proposalOverlay');
-      const stage = document.getElementById('assemblyStage');
-      const card = document.getElementById('proposalCard');
-
-      stage.classList.remove('active');
-      overlay.classList.add('show');
-      card.classList.add('show');
-      burstRoses(window.innerWidth / 2, window.innerHeight / 2, 26);
     }
 
     function closeProposal() {
