@@ -184,7 +184,6 @@
     }
     .envelope-box.open .flap { transform: rotateX(178deg); opacity: .25; z-index: 1; }
 
-    /* ===== الختم الدهبي شمع سايل منصّب ===== */
     .wax-seal-wrap {
       position: absolute; top: 66px; left: 50%; transform: translateX(-50%);
       width: 104px; height: 104px;
@@ -239,7 +238,6 @@
     .wax-seal-wrap:active { transform: translateX(-50%) scale(.95); }
     .envelope-box.open .wax-seal-wrap { animation: none; opacity: 0; transform: translateX(-50%) scale(1.6); pointer-events: none; }
 
-    /* ===== نافذة الباسورد ===== */
     .password-overlay {
       position: fixed; inset: 0;
       background: rgba(10, 4, 2, 0.78);
@@ -290,7 +288,6 @@
     }
     .password-btn:active { transform: scale(0.97); filter: brightness(0.95); }
 
-    /* ===== الورقة ===== */
     .letter-shell {
       display: none; width: 94%; max-width: 500px; margin: 8px auto 18px;
       opacity: 0; transform: translateY(35px) scaleY(.85);
@@ -450,15 +447,14 @@
     </div>
   </div>
 
-  <button type="button" class="music-fab" id="musicFab" onclick="toggleMusic()">تشغيل الأغنية 🎵</button>
+  <button type="button" class="music-fab" id="musicFab" onclick="toggleMusic()">اضغط لتشغيل الأغنية 🎵</button>
 
-  <audio id="bgMusic" preload="auto" loop playsinline>
-    <source src="song.mp3" type="audio/mpeg">
+  <audio id="bgMusic" preload="auto" loop playsinline crossorigin="anonymous">
+    <source src="https://raw.githubusercontent.com/Maloka-1/Maloka/main/song.mp3" type="audio/mpeg">
   </audio>
 
   <script>
     let opened = false;
-    let fadeTimer = null;
     const PASSWORD = "9/12/2026";
 
     (function makeBokeh() {
@@ -575,21 +571,20 @@
       const fab = document.getElementById('musicFab');
       if (!music) return;
 
+      // ✅ نظهر الزرار فوراً أول ما نفتح الرسالة
+      fab.classList.add('show');
+      fab.textContent = 'اضغط لتشغيل الأغنية 🎵';
+
       music.currentTime = 0;
       music.volume = 0.5;
 
       const playPromise = music.play();
       if (playPromise !== undefined) {
         playPromise.then(() => {
-          fab.classList.add('show');
           fab.textContent = 'إيقاف الأغنية ⏸️';
         }).catch(() => {
-          fab.classList.add('show');
           fab.textContent = 'اضغط لتشغيل الأغنية 🎵';
         });
-      } else {
-        fab.classList.add('show');
-        fab.textContent = 'إيقاف الأغنية ⏸️';
       }
     }
 
