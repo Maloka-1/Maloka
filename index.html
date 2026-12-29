@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maloka 💌</title>
+  <title>Mostafa 💍 Malak</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&family=Great+Vibes&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&family=Cinzel:wght@500;600;700&family=Great+Vibes&display=swap');
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --gold: #c59b5f;
-      --gold-light: #edd4a8;
-      --gold-deep: #7c5625;
-      --envelope-top: #f5eee0;
-      --envelope-bottom: #e3d5bd;
-      --envelope-pocket: #d8c6a8;
+      --gold: #c89d5d;
+      --gold-light: #f3dfb8;
+      --gold-deep: #7a5220;
+      --envelope-top: #f7f0e2;
+      --envelope-bottom: #e5d6bc;
+      --envelope-pocket: #d8c5a5;
     }
 
     body {
@@ -23,157 +23,249 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 36px 16px 84px;
+      padding: 44px 16px 68px;
       font-family: 'Cairo', sans-serif;
       color: #f5e9d6;
       background:
-        radial-gradient(circle at 50% 0%, rgba(197,155,95,0.22), transparent 55%),
-        radial-gradient(circle at 50% 100%, rgba(60,20,15,0.75), transparent 65%),
-        linear-gradient(160deg, #120806 0%, #24100c 35%, #3a1a12 65%, #120806 100%);
+        radial-gradient(ellipse 75% 45% at 50% 0%, rgba(235, 195, 125, 0.24), transparent 65%),
+        radial-gradient(circle at 20% 75%, rgba(145, 58, 42, 0.22), transparent 55%),
+        radial-gradient(circle at 80% 70%, rgba(197, 155, 95, 0.16), transparent 55%),
+        linear-gradient(165deg, #0d0504 0%, #210d09 38%, #361710 68%, #0e0605 100%);
       overflow-x: hidden;
       position: relative;
     }
 
+    .ambient-lights {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .light-beam {
+      position: absolute;
+      top: -20%;
+      width: 28vw;
+      height: 130vh;
+      background: linear-gradient(180deg, rgba(243, 223, 184, 0.11) 0%, rgba(200, 157, 93, 0.03) 55%, transparent 100%);
+      filter: blur(26px);
+      transform-origin: top center;
+      animation: beamSway 12s ease-in-out infinite;
+    }
+    .light-beam.b1 { left: 8%; animation-delay: 0s; }
+    .light-beam.b2 { left: 38%; width: 24vw; animation-delay: -4s; }
+    .light-beam.b3 { left: 68%; animation-delay: -8s; }
+    @keyframes beamSway {
+      0%, 100% { transform: rotate(-5deg) scaleY(1); opacity: 0.55; }
+      50% { transform: rotate(6deg) scaleY(1.06); opacity: 0.95; }
+    }
+
     .classic-frame {
-      position: fixed; inset: 14px;
-      border: 1px solid rgba(197,155,95,0.35);
-      border-radius: 6px; pointer-events: none; z-index: 2;
+      position: fixed; inset: 12px;
+      border: 1px solid rgba(214, 177, 117, 0.34);
+      border-radius: 10px; pointer-events: none; z-index: 4;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35);
     }
     .classic-frame::before {
       content: ""; position: absolute; inset: 6px;
-      border: 1px solid rgba(197,155,95,0.18); border-radius: 4px;
+      border: 1px solid rgba(214, 177, 117, 0.16); border-radius: 7px;
     }
-    .classic-corner { position: absolute; width: 34px; height: 34px; border: 2px solid rgba(197,155,95,0.55); z-index: 3; }
-    .classic-corner.tl { top: 14px; right: 14px; border-left: none; border-bottom: none; border-radius: 0 8px 0 0; }
-    .classic-corner.tr { top: 14px; left: 14px; border-right: none; border-bottom: none; border-radius: 8px 0 0 0; }
-    .classic-corner.bl { bottom: 14px; right: 14px; border-left: none; border-top: none; border-radius: 0 0 8px 0; }
-    .classic-corner.br { bottom: 14px; left: 14px; border-right: none; border-top: none; border-radius: 0 0 0 8px; }
+    .classic-corner { position: absolute; width: 32px; height: 32px; border: 2px solid rgba(235, 204, 148, 0.62); z-index: 5; }
+    .classic-corner.tl { top: 12px; right: 12px; border-left: none; border-bottom: none; border-radius: 0 10px 0 0; }
+    .classic-corner.tr { top: 12px; left: 12px; border-right: none; border-bottom: none; border-radius: 10px 0 0 0; }
+    .classic-corner.bl { bottom: 12px; right: 12px; border-left: none; border-top: none; border-radius: 0 0 10px 0; }
+    .classic-corner.br { bottom: 12px; left: 12px; border-right: none; border-top: none; border-radius: 0 0 0 10px; }
 
     .read-progress {
       position: fixed; top: 0; right: 0; height: 3px; width: 0%;
-      background: linear-gradient(90deg, #7c5625, #c59b5f, #edd4a8, #c59b5f, #7c5625);
-      z-index: 999; box-shadow: 0 0 12px rgba(197,155,95,0.9);
-      transition: width 0.12s linear;
+      background: linear-gradient(90deg, #7c5625, #d4a862, #f7e6c4, #d4a862, #7c5625);
+      z-index: 999; box-shadow: 0 0 14px rgba(237, 212, 168, 0.9);
+      transition: width 0.14s ease-out;
     }
 
     .bokeh-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
-    .bokeh { position: absolute; border-radius: 50%; filter: blur(24px); opacity: 0.18; animation: floatBokeh 18s ease-in-out infinite; }
-    @keyframes floatBokeh { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(22px,-30px) scale(1.15); } }
+    .bokeh { position: absolute; border-radius: 50%; filter: blur(28px); opacity: 0.2; animation: floatBokeh 20s ease-in-out infinite; }
+    @keyframes floatBokeh { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(18px,-24px) scale(1.12); } }
 
-    .stars-layer { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
-    .star { position: absolute; color: #edd4a8; opacity: 0.7; text-shadow: 0 0 8px rgba(237,212,168,.85); animation: twinkle 3s ease-in-out infinite; }
-    @keyframes twinkle { 0%,100% { opacity: .2; transform: scale(.75); } 50% { opacity: 1; transform: scale(1.2); } }
+    .stars-layer { position: fixed; inset: 0; pointer-events: none; z-index: 2; }
+    .star { position: absolute; color: #f3dfb8; opacity: 0.65; text-shadow: 0 0 10px rgba(243, 223, 184, 0.9); animation: twinkle 4s ease-in-out infinite; }
+    @keyframes twinkle { 0%,100% { opacity: .2; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.18); } }
 
     .particles-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
-    .float-item { position: absolute; bottom: -40px; opacity: 0; animation: riseUp linear infinite; }
-    @keyframes riseUp {
-      0% { transform: translateY(0) rotate(0deg) scale(.65); opacity: 0; }
-      15% { opacity: .82; } 85% { opacity: .55; }
-      100% { transform: translateY(-118vh) translateX(40px) rotate(25deg) scale(1.2); opacity: 0; }
+    .float-item {
+      position: absolute; bottom: -40px; opacity: 0;
+      will-change: transform, opacity;
+      animation: riseSmooth linear infinite;
+    }
+    @keyframes riseSmooth {
+      0% { transform: translate3d(0, 0, 0) scale(0.75); opacity: 0; }
+      18% { opacity: 0.65; }
+      55% { transform: translate3d(16px, -62vh, 0) scale(1); opacity: 0.5; }
+      88% { opacity: 0.28; }
+      100% { transform: translate3d(-10px, -116vh, 0) scale(1.08); opacity: 0; }
     }
 
-    .burst-item { position: fixed; pointer-events: none; z-index: 60; font-size: 22px; animation: burstOut 1.5s cubic-bezier(.16,1,.3,1) forwards; }
-    @keyframes burstOut {
-      0% { transform: translate(-50%,-50%) scale(.35); opacity: 1; }
-      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.35) rotate(var(--rot)); opacity: 0; }
+    .burst-item {
+      position: fixed; pointer-events: none; z-index: 60; font-size: 20px;
+      will-change: transform, opacity;
+      animation: burstSmooth 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes burstSmooth {
+      0% { transform: translate(-50%,-50%) scale(0.4); opacity: 0.95; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.22) rotate(var(--rot)); opacity: 0; }
     }
 
-    .gold-dust { position: fixed; pointer-events: none; z-index: 2; width: 3px; height: 3px; border-radius: 50%; background: #edd4a8; animation: dustFloat linear infinite; opacity: .65; }
+    .gold-dust {
+      position: fixed; pointer-events: none; z-index: 2; width: 3px; height: 3px; border-radius: 50%;
+      background: #f5e2b8; box-shadow: 0 0 6px rgba(245, 226, 184, 0.75);
+      animation: dustFloat linear infinite; opacity: 0.55;
+    }
     @keyframes dustFloat {
-      0% { transform: translateY(0); opacity: 0; } 20% { opacity: .75; }
-      80% { opacity: .55; } 100% { transform: translateY(-100vh) translateX(25px); opacity: 0; }
+      0% { transform: translate3d(0, 0, 0); opacity: 0; }
+      25% { opacity: 0.7; }
+      80% { opacity: 0.4; }
+      100% { transform: translate3d(18px, -105vh, 0); opacity: 0; }
     }
 
-    .wrap { width: 100%; max-width: 600px; text-align: center; position: relative; z-index: 5; }
+    .wrap { width: 100%; max-width: 620px; text-align: center; position: relative; z-index: 6; }
+
+    .couple-banner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 10px 26px;
+      margin-bottom: 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 232, 185, 0.14), rgba(122, 82, 32, 0.18), rgba(255, 232, 185, 0.12));
+      border: 1px solid rgba(243, 223, 184, 0.55);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 0 18px rgba(243, 223, 184, 0.16);
+      backdrop-filter: blur(8px);
+      direction: ltr;
+      animation: bannerGlow 4.5s ease-in-out infinite;
+    }
+    .couple-banner .name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.05rem;
+      letter-spacing: 0.8px;
+      background: linear-gradient(180deg, #fff5dc 0%, #e7c282 55%, #b88844 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 22px rgba(231, 194, 130, 0.35);
+    }
+    .couple-banner .ring {
+      font-size: 1.35rem;
+      filter: drop-shadow(0 0 10px rgba(243, 223, 184, 0.75));
+      animation: ringPulse 3s ease-in-out infinite;
+    }
+    @keyframes bannerGlow {
+      0%, 100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 18px rgba(200, 157, 93, 0.22); }
+      50% { box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5), 0 0 32px rgba(243, 223, 184, 0.42); }
+    }
+    @keyframes ringPulse {
+      0%, 100% { transform: scale(1) rotate(-4deg); }
+      50% { transform: scale(1.12) rotate(5deg); }
+    }
 
     .top-note {
-      font-family: 'Aref Ruqaa', serif; font-size: 1.25rem; color: #edd4a8;
-      margin-bottom: 26px; font-weight: 700;
-      text-shadow: 0 2px 16px rgba(0,0,0,.55);
-      animation: softPulseText 3s ease-in-out infinite;
+      font-family: 'Aref Ruqaa', serif; font-size: 1.25rem; color: #f3dfb8;
+      margin-bottom: 28px; font-weight: 700;
+      text-shadow: 0 2px 18px rgba(0,0,0,.6);
+      animation: softPulseText 3.8s ease-in-out infinite;
     }
-    @keyframes softPulseText { 0%,100% { opacity: .85; } 50% { opacity: 1; transform: translateY(-3px); } }
+    @keyframes softPulseText { 0%,100% { opacity: .82; } 50% { opacity: 1; transform: translateY(-2px); } }
 
-    .envelope-stage { display: flex; justify-content: center; align-items: center; min-height: 260px; transition: opacity .9s, transform .9s; }
-    .envelope-stage.vanish { opacity: 0; transform: scale(.82) translateY(-30px); pointer-events: none; }
+    .envelope-stage { display: flex; justify-content: center; align-items: center; min-height: 265px; transition: opacity .9s, transform .9s; }
+    .envelope-stage.vanish { opacity: 0; transform: scale(.85) translateY(-26px); pointer-events: none; }
     .envelope-stage.gone { display: none; }
 
     .envelope-box {
-      position: relative; width: 340px; max-width: 94vw; height: 224px; margin: 0 auto;
-      animation: gentleFloat 4.4s ease-in-out infinite;
-      filter: drop-shadow(0 28px 42px rgba(0,0,0,.55));
+      position: relative; width: 348px; max-width: 94vw; height: 228px; margin: 0 auto;
+      animation: gentleFloat 5s ease-in-out infinite;
+      filter: drop-shadow(0 30px 46px rgba(0,0,0,.6));
     }
-    @keyframes gentleFloat { 0%,100% { transform: translateY(0) rotate(-.4deg); } 50% { transform: translateY(-10px) rotate(.4deg); } }
+    @keyframes gentleFloat { 0%,100% { transform: translateY(0) rotate(-.35deg); } 50% { transform: translateY(-9px) rotate(.35deg); } }
     .envelope-box.open { animation: none; }
 
     .envelope {
       position: relative; width: 100%; height: 100%;
       background: linear-gradient(180deg, var(--envelope-top) 0%, var(--envelope-bottom) 100%);
-      border-radius: 8px 8px 14px 14px;
-      box-shadow: inset 0 0 0 1.5px rgba(197,155,95,.55);
+      border-radius: 10px 10px 16px 16px;
+      box-shadow: inset 0 0 0 1.5px rgba(200,157,93,.62), 0 0 38px rgba(200,157,93,.16);
       overflow: visible;
     }
-    .envelope::before { content: ""; position: absolute; inset: 8px; border-radius: 6px; border: 1px solid rgba(197,155,95,.35); z-index: 2; }
-    .pocket { position: absolute; inset: 0; border-radius: 8px 8px 14px 14px; background: linear-gradient(180deg, var(--envelope-pocket) 0%, var(--envelope-bottom) 100%); clip-path: polygon(0 38%, 50% 68%, 100% 38%, 100% 100%, 0 100%); z-index: 3; }
+    .envelope::before { content: ""; position: absolute; inset: 8px; border-radius: 8px; border: 1px solid rgba(200,157,93,.42); z-index: 2; }
+    .pocket { position: absolute; inset: 0; border-radius: 10px 10px 16px 16px; background: linear-gradient(180deg, var(--envelope-pocket) 0%, var(--envelope-bottom) 100%); clip-path: polygon(0 38%, 50% 68%, 100% 38%, 100% 100%, 0 100%); z-index: 3; }
     .flap {
       position: absolute; top: 0; left: 0; width: 100%; height: 62%;
       background: linear-gradient(180deg, var(--envelope-top) 0%, var(--envelope-pocket) 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
       transition: transform .9s cubic-bezier(.22,1,.36,1), opacity .6s;
-      z-index: 4; border-top-left-radius: 8px; border-top-right-radius: 8px;
+      z-index: 4; border-top-left-radius: 10px; border-top-right-radius: 10px;
     }
     .envelope-box.open .flap { transform: rotateX(178deg); opacity: .25; z-index: 1; }
 
     .wax-seal-wrap {
-      position: absolute; top: 66px; left: 50%; transform: translateX(-50%);
-      width: 104px; height: 104px; z-index: 6; cursor: pointer;
+      position: absolute; top: 62px; left: 50%; transform: translateX(-50%);
+      width: 114px; height: 114px; z-index: 6; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
-      animation: sealGlow 2.6s ease-in-out infinite;
-      transition: transform .25s ease, opacity .5s ease;
+      border: none; background: transparent;
+      animation: sealGlow 3.2s ease-in-out infinite;
+      transition: transform .3s ease, opacity .5s ease;
     }
     .wax-seal-wrap::before {
       content: ""; position: absolute; inset: 0;
-      border-radius: 47% 53% 52% 48% / 50% 46% 54% 50%;
-      background: radial-gradient(circle at 30% 26%, #f6e3ba 0%, #e2c084 14%, #c19655 38%, #8f662d 68%, #5c3d16 92%, #3e280c 100%);
-      box-shadow: 0 12px 26px rgba(0,0,0,.6), 0 0 28px rgba(197,155,95,.5);
-      transform: rotate(-6deg);
+      border-radius: 49% 51% 53% 47% / 48% 52% 48% 52%;
+      background:
+        radial-gradient(circle at 28% 24%, #fff4d6 0%, #ebd096 18%, #c79b57 44%, #8d6127 76%, #4e310e 100%);
+      box-shadow:
+        0 14px 28px rgba(0,0,0,.65),
+        0 0 32px rgba(243, 223, 184, 0.55),
+        inset 0 2px 5px rgba(255, 250, 235, 0.75);
+      transform: rotate(-5deg);
     }
     .wax-seal-wrap::after {
-      content: ""; position: absolute; width: 26px; height: 26px; bottom: -2px; right: 8px;
-      border-radius: 55% 45% 50% 50% / 50% 55% 45% 50%;
-      background: radial-gradient(circle at 35% 30%, #d8b074 0%, #a67a3b 50%, #6b4a1e 100%);
-      transform: rotate(20deg);
+      content: ""; position: absolute; width: 28px; height: 28px; bottom: -2px; right: 7px;
+      border-radius: 56% 44% 52% 48% / 49% 55% 45% 51%;
+      background: radial-gradient(circle at 35% 30%, #e7c485 0%, #a57739 58%, #654318 100%);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.45);
+      transform: rotate(18deg);
     }
     @keyframes sealGlow {
-      0%,100% { transform: translateX(-50%) scale(1); filter: drop-shadow(0 0 14px rgba(197,155,95,.45)); }
-      50% { transform: translateX(-50%) scale(1.05); filter: drop-shadow(0 0 26px rgba(237,212,168,.85)); }
+      0%,100% { transform: translateX(-50%) scale(1); filter: drop-shadow(0 0 14px rgba(212,168,98,.48)); }
+      50% { transform: translateX(-50%) scale(1.05); filter: drop-shadow(0 0 28px rgba(247,230,196,.85)); }
     }
     .wax-seal-inner {
-      position: relative; width: 78px; height: 78px; border-radius: 50%;
+      position: relative; width: 88px; height: 88px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center; z-index: 2;
-      box-shadow: inset 0 0 0 2px rgba(70,40,10,.45);
-      background: radial-gradient(circle at 40% 35%, rgba(255,238,200,.18) 0%, rgba(45,22,4,.55) 100%);
+      box-shadow: inset 0 0 0 2px rgba(85, 50, 14, 0.52), inset 0 0 14px rgba(255, 238, 200, 0.28);
+      background: radial-gradient(circle at 38% 30%, rgba(255,244,216,.24) 0%, rgba(56,28,8,.62) 100%);
     }
-    .wax-seal-inner::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 1px dashed rgba(80,48,14,.65); }
+    .wax-seal-inner::before {
+      content: ""; position: absolute; inset: 6px; border-radius: 50%;
+      border: 1px dashed rgba(243, 223, 184, 0.55);
+    }
     .wax-seal-text {
-      font-family: 'Great Vibes', cursive; font-size: 1.5rem; line-height: 1; color: #f7e6c4;
-      transform: rotate(-8deg); z-index: 3;
+      font-family: 'Great Vibes', cursive; font-size: 1.72rem; line-height: 1;
+      color: #fff3d6; text-shadow: 0 2px 8px rgba(0,0,0,0.65);
+      transform: rotate(-6deg); z-index: 3;
     }
     .wax-seal-wrap:active { transform: translateX(-50%) scale(.95); }
-    .envelope-box.open .wax-seal-wrap { animation: none; opacity: 0; transform: translateX(-50%) scale(1.6); pointer-events: none; }
+    .envelope-box.open .wax-seal-wrap { animation: none; opacity: 0; transform: translateX(-50%) scale(1.55); pointer-events: none; }
 
     .password-overlay {
-      position: fixed; inset: 0; background: rgba(10, 4, 2, 0.78);
-      backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center;
+      position: fixed; inset: 0; background: rgba(10, 4, 2, 0.8);
+      backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center;
       z-index: 500; opacity: 0; pointer-events: none; transition: opacity .4s; padding: 20px;
     }
     .password-overlay.show { opacity: 1; pointer-events: auto; }
     .password-box {
-      width: 100%; max-width: 360px;
-      background: linear-gradient(180deg, #1f0e09 0%, #2e1610 100%);
-      border: 2px solid rgba(197,155,95,0.7); border-radius: 14px; padding: 28px 22px; text-align: center;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.8);
+      width: 100%; max-width: 365px;
+      background: linear-gradient(180deg, #1f0d09 0%, #311711 100%);
+      border: 1.5px solid rgba(227, 190, 127, 0.72); border-radius: 16px; padding: 28px 22px; text-align: center;
+      box-shadow: 0 26px 64px rgba(0,0,0,0.82), 0 0 36px rgba(200,157,93,0.18);
       transform: translateY(20px) scale(0.95); transition: transform .5s cubic-bezier(.22,1,.36,1);
     }
     .password-overlay.show .password-box { transform: translateY(0) scale(1); }
@@ -182,77 +274,205 @@
       0%,100% { transform: translateX(0); } 20% { transform: translateX(-10px); }
       40% { transform: translateX(10px); } 60% { transform: translateX(-7px); } 80% { transform: translateX(7px); }
     }
-    .password-box h2 { font-family: 'Aref Ruqaa', serif; color: #edd4a8; font-size: 1.35rem; margin-bottom: 6px; }
-    .password-box .hint { font-family: 'Amiri', serif; font-size: 0.95rem; color: #c7a982; margin-bottom: 18px; }
+    .password-box h2 { font-family: 'Aref Ruqaa', serif; color: #f3dfb8; font-size: 1.38rem; margin-bottom: 6px; }
+    .password-box .hint { font-family: 'Amiri', serif; font-size: 0.98rem; color: #d3b892; margin-bottom: 18px; }
     .password-input {
       width: 100%; padding: 12px 14px; border-radius: 10px;
-      border: 1.5px solid rgba(197,155,95,0.6); background: rgba(10,5,3,0.8);
-      color: #f7e6c4; font-family: 'Cairo', sans-serif; font-size: 1.05rem;
+      border: 1.5px solid rgba(200,157,93,0.65); background: rgba(10,5,3,0.82);
+      color: #fff3d6; font-family: 'Cairo', sans-serif; font-size: 1.05rem;
       text-align: center; letter-spacing: 2px; outline: none; direction: ltr;
     }
-    .password-error { color: #e07a7a; font-family: 'Amiri', serif; font-size: 0.95rem; min-height: 22px; margin-top: 8px; opacity: 0; transition: opacity .3s; }
+    .password-error { color: #e88b8b; font-family: 'Amiri', serif; font-size: 0.95rem; min-height: 22px; margin-top: 8px; opacity: 0; transition: opacity .3s; }
     .password-error.show { opacity: 1; }
     .password-btn {
       margin-top: 10px; width: 100%; padding: 12px; border-radius: 10px;
-      border: 1.5px solid rgba(197,155,95,0.8);
-      background: linear-gradient(180deg, #c59b5f 0%, #8a5f2a 100%);
-      color: #1a0c06; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer;
+      border: 1.5px solid rgba(243,223,184,0.75);
+      background: linear-gradient(180deg, #d7ae6a 0%, #8e6126 100%);
+      color: #190b05; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer;
     }
 
     .letter-shell {
-      display: none; width: 94%; max-width: 500px; margin: 8px auto 18px;
+      display: none; width: 95%; max-width: 545px; margin: 8px auto 18px;
       opacity: 0; transform: translateY(35px) scaleY(.85); transform-origin: top center;
     }
     .letter-shell.show { display: block; animation: unrollPaper 1.2s cubic-bezier(.22,1,.36,1) forwards; }
     @keyframes unrollPaper { 0% { opacity: 0; transform: translateY(50px) scaleY(.2); } 100% { opacity: 1; transform: translateY(0) scaleY(1); } }
 
-    .scroll-edge { height: 22px; width: 106%; margin-right: -3%; border-radius: 999px; background: linear-gradient(180deg, #d7ae7e 0%, #9b643d 48%, #5e351e 100%); box-shadow: 0 8px 18px rgba(0,0,0,.45); }
+    .scroll-edge { height: 22px; width: 106%; margin-right: -3%; border-radius: 999px; background: linear-gradient(180deg, #e2ba7c 0%, #9b643d 48%, #5e351e 100%); box-shadow: 0 8px 20px rgba(0,0,0,.48); }
 
     .letter-paper {
       position: relative;
-      background: linear-gradient(180deg, #fffbf2 0%, #f9ebd4 50%, #f2dbc0 100%);
-      padding: 30px 22px; border-right: 2px solid rgba(168,117,47,.45); border-left: 2px solid rgba(168,117,47,.45);
-      box-shadow: 0 26px 56px rgba(0,0,0,.5); text-align: right;
+      background: linear-gradient(180deg, #fffcf5 0%, #faecd5 52%, #f1d9bc 100%);
+      padding: 28px 20px; border-right: 2px solid rgba(168,117,47,.48); border-left: 2px solid rgba(168,117,47,.48);
+      box-shadow: 0 28px 60px rgba(0,0,0,.55); text-align: right;
     }
 
-    .letter-frame { border: 2px double rgba(120,20,35,.5); border-radius: 12px; padding: 26px 20px; background: rgba(255,252,245,.35); }
+    .letter-frame { border: 2px double rgba(120,20,35,.52); border-radius: 14px; padding: 26px 20px; background: rgba(255,253,248,.45); }
 
     .ornament { text-align: center; color: #8c1424; font-size: 1.3rem; letter-spacing: 10px; margin: 4px 0 18px; }
 
-    .letter-paper p {
-      font-family: 'Amiri', serif; font-size: 1.36rem; line-height: 2.25; font-weight: 700;
-      text-align: justify; white-space: pre-line;
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 28px 0 24px;
+      color: #8c1424;
+    }
+    .section-divider::before,
+    .section-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(140, 20, 36, 0.55), rgba(197, 155, 95, 0.8), rgba(140, 20, 36, 0.55), transparent);
+    }
+    .section-divider span {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.05rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(140, 20, 36, 0.28);
+      background: rgba(255, 250, 240, 0.72);
+      box-shadow: 0 4px 12px rgba(140, 20, 36, 0.08);
+    }
+
+    .letter-greeting {
+      font-family: 'Aref Ruqaa', serif; font-size: 1.72rem; font-weight: 700;
+      color: #7d192b; margin-bottom: 14px; text-align: right;
+    }
+
+    .letter-body p {
+      font-family: 'Amiri', serif; font-size: 1.32rem; line-height: 2.22; font-weight: 700;
+      text-align: right; margin-bottom: 18px;
       background: linear-gradient(180deg, #7d192b 0%, #5c1f35 35%, #94392c 68%, #4a1e24 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
+    .letter-body p:last-child { margin-bottom: 0; }
 
-    .ending-sign { margin-top: 16px; text-align: left; font-family: 'Aref Ruqaa', serif; font-size: 1.6rem; font-weight: 700; color: #8c1424; }
+    .ending-sign { margin-top: 24px; text-align: left; font-family: 'Aref Ruqaa', serif; font-size: 1.58rem; font-weight: 700; color: #8c1424; line-height: 1.85; }
 
-    .controls-bar {
-      position: fixed; bottom: 18px; left: 18px; right: 18px; z-index: 90;
-      display: flex; justify-content: space-between; align-items: center; pointer-events: none; gap: 8px;
+    /* زر نهاية الجواب + اضغطي هنا */
+    .finale-trigger-wrap {
+      margin-top: 30px;
+      padding-top: 22px;
+      border-top: 1px dashed rgba(140, 20, 36, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
     }
-    .fab-btn {
-      pointer-events: auto;
-      border: 1.5px solid rgba(197,155,95,0.75);
-      background: rgba(28, 12, 8, 0.92);
-      backdrop-filter: blur(8px);
-      color: #edd4a8;
-      border-radius: 999px;
-      padding: 10px 16px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 600;
+    .finale-btn {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 2px solid rgba(197, 155, 95, 0.85);
+      background: radial-gradient(circle at 35% 30%, #fff0cf 0%, #d4a660 45%, #875922 100%);
+      color: #2c1009;
+      font-size: 1.75rem;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.55);
+      box-shadow: 0 12px 26px rgba(120, 20, 35, 0.26), 0 0 24px rgba(212, 166, 96, 0.45);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      animation: finalePulse 2.8s ease-in-out infinite;
     }
-    .music-fab { display: none; }
-    .music-fab.show { display: inline-flex; align-items: center; gap: 6px; }
+    .finale-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 16px 32px rgba(120, 20, 35, 0.35), 0 0 34px rgba(243, 223, 184, 0.75);
+    }
+    .finale-btn:active { transform: scale(0.95); }
+    @keyframes finalePulse {
+      0%, 100% { box-shadow: 0 12px 26px rgba(120, 20, 35, 0.24), 0 0 18px rgba(212, 166, 96, 0.38); }
+      50% { box-shadow: 0 14px 30px rgba(120, 20, 35, 0.34), 0 0 32px rgba(243, 223, 184, 0.72); }
+    }
+    .finale-label {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #7d192b;
+      letter-spacing: 0.4px;
+    }
+
+    /* نافذة بوكيه الورد والطلب */
+    .proposal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 4, 3, 0.84);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+      padding: 20px;
+    }
+    .proposal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .proposal-card {
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      padding: 30px 24px 26px;
+      border-radius: 22px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(243, 223, 184, 0.22), transparent 62%),
+        linear-gradient(175deg, #240f0b 0%, #3d1812 55%, #1d0c09 100%);
+      border: 1.5px solid rgba(235, 204, 148, 0.72);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85), 0 0 46px rgba(212, 166, 96, 0.28);
+      transform: translateY(26px) scale(0.92);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .proposal-overlay.show .proposal-card {
+      transform: translateY(0) scale(1);
+    }
+    .bouquet-stage {
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 24px rgba(235, 165, 155, 0.28));
+      animation: bouquetFloat 4.2s ease-in-out infinite;
+    }
+    @keyframes bouquetFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-7px) scale(1.03); }
+    }
+    .proposal-question {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.95rem;
+      font-weight: 700;
+      color: #fff2d4;
+      text-shadow: 0 4px 20px rgba(243, 223, 184, 0.35);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+    .proposal-close {
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(243, 223, 184, 0.65);
+      background: linear-gradient(180deg, rgba(212, 166, 96, 0.28), rgba(122, 82, 32, 0.32));
+      color: #f7e6c4;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
 
   <div class="read-progress" id="readProgress"></div>
+
+  <div class="ambient-lights" aria-hidden="true">
+    <div class="light-beam b1"></div>
+    <div class="light-beam b2"></div>
+    <div class="light-beam b3"></div>
+  </div>
+
   <div class="classic-frame" aria-hidden="true">
     <div class="classic-corner tl"></div>
     <div class="classic-corner tr"></div>
@@ -265,7 +485,13 @@
   <div class="particles-layer" id="particlesLayer" aria-hidden="true"></div>
 
   <div class="wrap">
-    <p class="top-note" id="statusText">اتكي على الختم الدهبي يا ملوكتي 🤍</p>
+    <div class="couple-banner" aria-label="Mostafa and Malak">
+      <span class="name">Mostafa</span>
+      <span class="ring">💍</span>
+      <span class="name">Malak</span>
+    </div>
+
+    <p class="top-note" id="statusText">اتكي على الختم الدهبي يا ملوكتي</p>
 
     <div class="envelope-stage" id="envelopeStage">
       <div class="envelope-box" id="envelopeBox">
@@ -285,10 +511,75 @@
       <div class="scroll-edge" aria-hidden="true"></div>
       <article class="letter-paper">
         <div class="letter-frame">
-          <div class="ornament" aria-hidden="true">❦ ✦ ❧</div>
-          <p>يا ملوكه يا نور عيني بحبك اوي وبموت فيك انتي كل حاجه في حياتي أنا حبيت اعمل ليك حاجه بسطيه تفرحك أنا حاسس بيك اوي الفتره اللي فاتت انتي كنتي مضغوطه اوي و شايله حمل كبير وتعبانه كل شويه وانا والله تعبك ده على عيني اوووي أنا مش بحب أشوف بنتي زعلانه ولا مدايقه وبحب أشوفك مبسوطه وفرحانه ومش مدايقه ولا زعلانه وبتضحكي وصحتك كويسه اوي أنا بحبك اوووووووي كان نفسي أقولك الفتره اللي فاتت وحشتيني اوي كل يوم برجع من الشغل ببقا عايز اقولك بحبك اوي ووحشتيني اوي أنا معتش بفكر غير في بيتنا وحياتنا وكل حاجه بفكر انتي بتحبي اي وبتزعلي من اي واي بيبسطك اي بيفرحك بفكر انتي مدايقه من اي ولا اي اللي بسطك واعمله تاني وثالث والحاجه اللي بتدايقك يا قلبي نجاي تقولي ليا علاطول وانا هقولك علاطول يا روحي أنا بحبك اوي بحبك وانتي تعبانه بحبك وانتي مرهقه بحبك وانتي في اسؤء حالاتك وانتي مبسوط وانتي فرحانه في كل حالاتك بحبك اوي ومفيش حاجه تقدر تغير حبي ليك ولا تقلل منه وبحب اشوفك اووووووووووووي بحب عيونك اللي بغرق فيهم كلي بحب ابتسامتك اللي بترجعني صغير اوي وبحس ان انكتبلي عمر جديد وبحس ان الدنيا دي كلها مفيش حاجه تقدر تقف قدامي في الدنيا دي كلها وبحب صوتك الدافي الناعم اللي لما بسمعه بطمن قلبي بيدفئ اوي وبيطمن وجودك في حياتي حاجه مستحيل اقدر ابعد عنها ولازم احافظ عليها بكل ما أملك هنعدي كل حاجه على خير انبسطي يا صغنن أنا عارف انك مدايقه لو أنا كنت سبب في حاجه يا قلبي أنا اصفريت صغنونه صاصا وحقك عليا يا جميله أنا والله ما اقصد اكيد اني ادايقك او ازعلك س عايزك تاجي تكحي ليا اي اللي بيزعلك مني او زعلتي من اي نفسي في خطوبتنا بقا اووووووووووووووووي نفسي تبقا خطوبتنا حلوه اوي نفسي اجي واقعد معاك واكلمك وفتره ونبقا مع بعض في بيت واحد أنا حابب اشاركك حياتي اوي اووووووووي بموت فيك اوي يا ملوكتي انتي الحب الاول والأخير انتي الحضن الدافي اللي برجع ادفي فيه من تعب الدنيا دي كلها انتي البيت وبالكلم والسند من تعب الدنيا دي لما يرجع يرتاح اوي بحس اني مرتاح وانا معاك اوي وتعب اليوم كله بيروح وانا بكلمك ومعاك بحب نهزر اوي بحب نضحك بحب مهما كانت الدنيا صعبه عليا وكل حاجه حواليا بتخرب وبتبوظ بس لسه بنضحك وحابب اقولك اني عمري ماشوفن زيك و لا نقابل زيك ولا هشوف غيرك في الدنيا دي كلها انتي حبي الوحيد واملي من الدنيا دي انتي مكفاياني اوي حب وحنان وطيبه ودفا انتي النور اللي ماشي بيه وفي آخر الجواب حابب اقول ليك انبسطي بابا صاصا بيحب يشوفك مبسوط واوعي تشيلي هم اي حاجه في الدنيا دي طول ما هو موجود جنبك يا قلبي</p>
+          <div class="ornament" aria-hidden="true">✦ ❦ ✦</div>
+          <div class="letter-greeting">ملك</div>
+          <div class="letter-body">
+            <p>انا بقالي فترة بفكر اكتبلك جواب يكون فيه كلام كتير عننا وعن كل حاجة عدت بينا وعن كل التفاصيل اللي يمكن تكون بسيطة عندك بس بالنسبالي ليها معنى كبير</p>
+            <p>عارفة يا ملك انا ساعات ببقى عايز اقولك كلام كتير وببقى مش عارف ابدأ منين عشان حكايتنا فيها تفاصيل كتير اوي وكل تفصيلة ليها مكان عندي</p>
+            <p>احنا نعرف بعض من زمان وكل واحد فينا كان عنده حياته وتفاصيله لحد ما بقينا اقرب لبعض وبقينا نشارك بعض يومنا ونحكي لبعض عن كل حاجة صغيرة وكبيرة</p>
+            <p>ومع الوقت بقيتي جزء من يومي بقيت احب اعرف عملتي ايه وصحيتي امتى وروحتي فين ويومك كان عامل ازاي وايه اللي فرحك وايه اللي شغل بالك</p>
+            <p>بحب اسمع حكاويكي حتى لو عن حاجات عادية جدا وبحب لما تحكيلي تفاصيل يومك وبحب لما تبقي متحمسة وانتي بتحكي عن حاجة حصلت معاكي</p>
+            <p>يمكن انتي متعرفيش قد ايه الحاجات دي بتفرق معايا بس انا فعلا بحب تفاصيلك وبحب اعرف كل حاجة تخصك وبحب احس اني موجود في يومك زي ما انتي موجودة في يومي</p>
+            <p>انا فاكر حاجات كتير بينا فاكر الهدايا والكلام والضحك والهزار وكل مرة حاولنا نفرح بعض فيها</p>
+            <p>فاكر كوباية الهوت شوكليت اللي ادهالي والحاجات الحلوة اللي كانت معاها وفاكر كل تفصيلة في اليوم ده عشان كانت حاجة منك وليها معنى عندي</p>
+            <p>وفاكر الاوقات اللي كنتي بتبعتيلي فيها اكل من ايدك وازاي كنتي بتفكري تفرحيني بحاجة بسيطة بس بالنسبالي كانت كبيرة اوي</p>
+            <p>انا بحب الحاجات اللي بتعمليها من قلبك وبحب اهتمامك وبحب طريقتك وبحب انك بتفتكري تفاصيل تخصني</p>
+            <p>وبحب كمان ان لينا حاجات خاصة بينا محدش يعرف معناها غيرنا كلمة او موقف او اغنية او حتى هزار بنقوله ونفضل فاكرينه</p>
+            <p>بحب لما نضحك على حاجة ونفضل نفتكرها وبحب لما نتكلم في حاجات ملهاش ترتيب وبحب اننا ساعات بنبدأ كلام في موضوع ونلاقي نفسنا اتكلمنا في عشر مواضيع تانية</p>
+            <p>وبحب اننا بنعرف نرجع نتكلم ونصفي قلوبنا ونفهم بعض ونتعلم من كل موقف يعدي علينا</p>
+            <p>انا عارف ان كل واحد فينا ليه طريقته وليه تفكيره وليه حاجات بتضايقه وحاجات بتفرحه وعشان كده بحب اننا نفضل نتعلم بعض كل يوم</p>
+            <p>انا بحب احترامك وبحب هدوءك وبحب قلبك وبحب ضحكتك وبحب طريقتك في الكلام وبحب الحاجات اللي بتعمليها من غير ما تحسي انها كبيرة</p>
+            <p>وبحب لما تهتمي بيا وتسالي عليا وبحب لما تحاولي تخرجي مني ضحكة في يوم طويل وبحب لما تحكيلي عن حاجة فرحتك</p>
+            <p>وعايزك تعرفي اني مقدر كل ده ومقدر وقتك ومجهودك واهتمامك وكل حاجة حلوة بتعمليها عشاني</p>
+            <p>وعارف ان عندك ايام بتبقي مضغوطة فيها من الدراسة وعندك حاجات كتير وبتحاولي تخلصيها وبتتعبي وبتفكري كتير</p>
+            <p>بس انا عايزك تفضلي فاكرة انك شاطرة وان تعبك ليه قيمة وان كل صفحة بتذاكريها وكل خطوة بتعمليها بتقربك من اللي نفسك فيه</p>
+            <p>انا بحب اشوفك ناجحة ومبسوطة وفخورة بنفسك وبحب اشجعك في كل حاجة نفسك توصليلها</p>
+            <p>ونفسي دايما تحسي ان في حد بيشجعك وبيفرح لنجاحك وبيحب يشوفك بتكبري في احلامك</p>
+            <p>وبالنسبة ليا انا عندي احلام كتير ونفسي احقق حاجات كتير ونفسي اشوف تعبنا ومجهودنا جاب نتيجة حلوة</p>
+            <p>وبحب فكرة ان كل واحد فينا يكون ليه طريقه ونجاحه واحلامه ونفضل نشجع بعض ونفرح لبعض</p>
+            <p>وبحب اتخيل الايام اللي جاية والذكريات اللي لسه هنعملها والاماكن اللي هنروحها والحاجات اللي هنعيشها ونفضل نفتكرها بعدين</p>
+            <p>نفسي ييجي يوم نقعد فيه نحكي عن كل اللي فات ونفتكر بدايتنا ونضحك على المواقف اللي حصلت بينا ونفتكر كل حاجة كانت بتفرحنا</p>
+            <p>نفسي نفتكر اول هدية وكل جواب وكل اغنية وكل كلمة كان ليها معنى عندنا</p>
+            <p>وعشان كده انا بحب اعمل حاجات مخصوص ليكي بحب افكر في الهدية قبل ما اجيبهالك وبحب اختار كل تفصيلة فيها وبحب تكون حاجة تفضل معاكي وتفكرك بيا وبذكرى حلوة بينا</p>
+            <p>حتى فكرة السلحفاة اللي كنت بفكر اعملهالك كانت عشان عايز حاجة تكون شبهك في معناها وتكون ليها مكان عندك وتفضل ذكرى حلوة بينا</p>
+            <p>انا بحب ان يكون عندنا حاجات صغيرة خاصة بينا وبحب ان كل حاجة نقدمها لبعض يكون وراها حكاية</p>
+            <p>وعشان كده الجواب ده كمان حبيت يكون حاجة تحتفظي بيها وترجعي تقريها في اي وقت وتفتكري الكلام ده وتفتكري ان كل كلمة فيه طالعة من قلبي</p>
+            <p>انا ساعات ببقى مشغول بالشغل والدراسة والتفكير في حاجات كتير بس وسط كل ده بحب يكون لينا وقت نحكي فيه ونطمن على بعض ونعرف اخبار بعض</p>
+            <p>وبحب لما اليوم يخلص ونلاقي وقت نتكلم فيه براحتنا ونحكي عن اللي حصل ونضحك شوية ونتكلم عن بكرة وعن احلامنا</p>
+            <p>يمكن احلى حاجة في حكايتنا اننا عندنا تفاصيل كتير تخصنا احنا بس وكل تفصيلة فيهم بتفكرني بيكي</p>
+            <p>انا بحب لما تقوليلي حاجة وتفتكري اني ههتم بيها وبحب لما تشاركيني افكارك وبحب لما تحكيلي عن حاجة نفسك تعمليها</p>
+            <p>وبحب انك تكوني على طبيعتك معايا وتحكيلي اللي جواكي براحتك وتكوني عارفة ان كلامك مهم عندي</p>
+            <p>وعايزك تعرفي اني بحترمك وبقدر شخصيتك وبقدر احلامك وبحب اشوفك بتعملي الحاجات اللي بتحبيها</p>
+            <p>انا كمان عندي حاجات كتير بتعلمها كل يوم وبحاول اطور من نفسي واوصل للي نفسي فيه وبتمنى اشوفنا كل واحد بيحقق اللي بيحلم بيه</p>
+            <p>وبحب اننا نفضل نفتكر ان الاحترام والتفاهم والاهتمام هما اساس اي حاجة حلوة بين اتنين</p>
+            <p>وبحب ان كل واحد فينا يقدر التاني ويسمعه ويفهمه ويشجعه ويكون حريص على مشاعره</p>
+            <p>انا يمكن مش بعرف اقول كل اللي جوايا في وقتها ويمكن ساعات كلامي ميطلعش بالشكل اللي انا عايزه بس انا بحب اوضحلك قد ايه وجودك مهم عندي وقد ايه انا بقدر كل حاجة بينا</p>
+            <p>وبحب اني اقدر اقولك على الحاجات اللي بتفرحني والحاجات اللي بفكر فيها وبحب انك تشاركيني يومك وتفاصيلك</p>
+            <p>انا عايزنا نفضل نعمل ذكريات حلوة ونحتفظ بكل حاجة ليها معنى ونكبر في حياتنا ونحقق احلامنا ونفضل فاكرين بدايتنا مهما عدت سنين</p>
+            <p>وعايزك تفتكري ان ليكي مكانة كبيرة عندي وان كل حاجة حلوة بينا انا بقدرها وبفتكرها</p>
+            <p>يمكن الجواب طويل بس لسه في كلام كتير جوايا ولسه في حاجات كتير نفسي احكيهالك ولسه في ذكريات كتير مستنيين نعملها</p>
+            <p>انا مبسوط بكل حاجة حلوة عشناها وبكل تفصيلة جمعتنا وبكل مرة قدرنا نفرح بعض فيها</p>
+            <p>ومهما كتبت هيفضل في كلام كتير جوايا لان في حاجات صعب تتكتب وفي احساس بيبان في الاهتمام والتصرفات والتفاصيل اليومية</p>
+            <p>بس حبيت يكون عندك جواب مني بخط ايدي يكون فيه جزء من حكايتنا وجزء من الكلام اللي جوايا</p>
+            <p>ملك انا بحبك وبحب تفاصيلك وبحب ضحكتك وبحب كلامنا وبحب كل ذكرى حلوة بينا</p>
+            <p>ونفسي دايما اشوفك مبسوطة وناجحة ومرتاحة وفخورة بنفسك</p>
+            <p>ونفسي كل يوم نضيف لحكايتنا ذكرى جديدة وحاجة حلوة نفتكرها بعدين</p>
+            <p>وفي الاخر عايزك تعرفي انك من الناس اللي وجودهم بيفرق وان حكايتنا عندي غالية بكل تفاصيلها</p>
+
+            <div class="section-divider" aria-hidden="true"><span>❦ ✦ ❦</span></div>
+
+            <p>يا ملوكه يا نور عيني بحبك اوي وبموت فيك انتي كل حاجه في حياتي أنا حبيت اعمل ليك حاجه بسطيه تفرحك أنا حاسس بيك اوي الفتره اللي فاتت انتي كنتي مضغوطه اوي و شايله حمل كبير وتعبانه كل شويه وانا والله تعبك ده على عيني اوووي أنا مش بحب أشوف بنتي زعلانه ولا مدايقه وبحب أشوفك مبسوطه وفرحانه ومش مدايقه ولا زعلانه وبتضحكي وصحتك كويسه اوي أنا بحبك اوووووووي كان نفسي أقولك الفتره اللي فاتت وحشتيني اوي كل يوم برجع من الشغل ببقا عايز اقولك بحبك اوي ووحشتيني اوي أنا معتش بفكر غير في بيتنا وحياتنا وكل حاجه بفكر انتي بتحبي اي وبتزعلي من اي واي بيبسطك اي بيفرحك بفكر انتي مدايقه من اي ولا اي اللي بسطك واعمله تاني وثالث والحاجه اللي بتدايقك يا قلبي نجاي تقولي ليا علاطول وانا هقولك علاطول يا روحي أنا بحبك اوي بحبك وانتي تعبانه بحبك وانتي مرهقه بحبك وانتي في اسؤء حالاتك وانتي مبسوط وانتي فرحانه في كل حالاتك بحبك اوي ومفيش حاجه تقدر تغير حبي ليك ولا تقلل منه وبحب اشوفك اووووووووووووي بحب عيونك اللي بغرق فيهم كلي بحب ابتسامتك اللي بترجعني صغير اوي وبحس ان انكتبلي عمر جديد وبحس ان الدنيا دي كلها مفيش حاجه تقدر تقف قدامي في الدنيا دي كلها وبحب صوتك الدافي الناعم اللي لما بسمعه بطمن قلبي بيدفئ اوي وبيطمن وجودك في حياتي حاجه مستحيل اقدر ابعد عنها ولازم احافظ عليها بكل ما أملك هنعدي كل حاجه على خير انبسطي يا صغنن أنا عارف انك مدايقه لو أنا كنت سبب في حاجه يا قلبي أنا اصفريت صغنونه صاصا وحقك عليا يا جميله أنا والله ما اقصد اكيد اني ادايقك او ازعلك س عايزك تاجي تكحي ليا اي اللي بيزعلك مني او زعلتي من اي نفسي في خطوبتنا بقا اووووووووووووووووي نفسي تبقا خطوبتنا حلوه اوي نفسي اجي واقعد معاك واكلمك وفتره ونبقا مع بعض في بيت واحد أنا حابب اشاركك حياتي اوي اووووووووي بموت فيك اوي يا ملوكتي انتي الحب الاول والأخير انتي الحضن الدافي اللي برجع ادفي فيه من تعب الدنيا دي كلها انتي البيت وبالكلم والسند من تعب الدنيا دي لما يرجع يرتاح اوي بحس اني مرتاح وانا معاك اوي وتعب اليوم كله بيروح وانا بكلمك ومعاك بحب نهزر اوي بحب نضحك بحب مهما كانت الدنيا صعبه عليا وكل حاجه حواليا بتخرب وبتبوظ بس لسه بنضحك وحابب اقولك اني عمري ماشوفن زيك و لا نقابل زيك ولا هشوف غيرك في الدنيا دي كلها انتي حبي الوحيد واملي من الدنيا دي انتي مكفاياني اوي حب وحنان وطيبه ودفا انتي النور اللي ماشي بيه وفي آخر الجواب حابب اقول ليك انبسطي بابا صاصا بيحب يشوفك مبسوط واوعي تشيلي هم اي حاجه في الدنيا دي طول ما هو موجود جنبك يا قلبي</p>
+          </div>
           <div class="ornament bottom" aria-hidden="true">❦ ♥ ❧</div>
-          <div class="ending-sign">من ابوك مصطفى</div>
+          <div class="ending-sign">
+            <div>من بابا صاصا</div>
+            <div>بحبك يا ملك 🤍</div>
+          </div>
+
+          <div class="finale-trigger-wrap">
+            <button type="button" class="finale-btn" onclick="openProposal(event)" aria-label="اضغطي هنا">💐</button>
+            <div class="finale-label">اضغطي هنا</div>
+          </div>
         </div>
       </article>
       <div class="scroll-edge" aria-hidden="true"></div>
@@ -297,18 +588,61 @@
 
   <div class="password-overlay" id="passwordOverlay">
     <div class="password-box" id="passwordBox">
-      <h2>لحظة خاصة جداً</h2>
-      <p class="hint">اكتبي التاريخ السري لفتح الرسالة 💌</p>
+      <h2>لحظة خاصة جدا</h2>
+      <p class="hint">اكتبي التاريخ السري لفتح الرسالة</p>
       <input type="text" class="password-input" id="passwordInput" placeholder="يوم/شهر/سنة" maxlength="12" autocomplete="off" />
-      <div class="password-error" id="passwordError">الباسورد غلط، جربي تاني يا قلبي</div>
+      <div class="password-error" id="passwordError">الباسورد غلط جربي تاني يا قلبي</div>
       <button type="button" class="password-btn" id="passwordBtn">فتح الرسالة</button>
     </div>
   </div>
 
-  <div class="controls-bar">
-    <button type="button" class="fab-btn music-fab" id="musicFab" onclick="toggleMusic()">إيقاف ⏸️</button>
-    <button type="button" class="fab-btn" onclick="document.getElementById('songPicker').click()">اختيار song.mp3 🎵</button>
-    <input type="file" id="songPicker" accept="audio/*" style="display:none;" onchange="loadPickedSong(event)" />
+  <div class="proposal-overlay" id="proposalOverlay" onclick="closeProposalBackdrop(event)">
+    <div class="proposal-card">
+      <div class="bouquet-stage" aria-hidden="true">
+        <svg viewBox="0 0 220 220" width="210" height="210">
+          <defs>
+            <linearGradient id="paperGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff4da" />
+              <stop offset="55%" stop-color="#e7c68b" />
+              <stop offset="100%" stop-color="#b88948" />
+            </linearGradient>
+            <radialGradient id="roseRed" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#ff8ea1" />
+              <stop offset="50%" stop-color="#c92a42" />
+              <stop offset="100%" stop-color="#6e0d1d" />
+            </radialGradient>
+            <radialGradient id="roseBlush" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#ffe5e9" />
+              <stop offset="65%" stop-color="#f2a9b5" />
+              <stop offset="100%" stop-color="#c87484" />
+            </radialGradient>
+          </defs>
+          <!-- أوراق خضراء -->
+          <ellipse cx="64" cy="118" rx="18" ry="38" transform="rotate(-32 64 118)" fill="#2f6b4b" />
+          <ellipse cx="156" cy="118" rx="18" ry="38" transform="rotate(32 156 118)" fill="#2f6b4b" />
+          <ellipse cx="110" cy="130" rx="15" ry="34" fill="#3f855f" />
+          <!-- ورق البوكيه -->
+          <polygon points="56,118 164,118 128,204 92,204" fill="url(#paperGrad)" stroke="#f8e8c8" stroke-width="1.5" />
+          <polygon points="56,118 110,152 92,204" fill="#d9b474" opacity="0.55" />
+          <!-- شريطة ذهبية -->
+          <path d="M84,158 Q110,174 136,158" fill="none" stroke="#8c1424" stroke-width="6" stroke-linecap="round" />
+          <circle cx="110" cy="166" r="6" fill="#f3dfb8" />
+          <!-- وردات البوكيه -->
+          <circle cx="110" cy="72" r="25" fill="url(#roseRed)" />
+          <circle cx="76" cy="92" r="22" fill="url(#roseRed)" />
+          <circle cx="144" cy="92" r="22" fill="url(#roseRed)" />
+          <circle cx="92" cy="114" r="20" fill="url(#roseBlush)" />
+          <circle cx="128" cy="114" r="20" fill="url(#roseBlush)" />
+          <circle cx="110" cy="98" r="19" fill="url(#roseRed)" />
+          <!-- لمسات ذهبية -->
+          <circle cx="62" cy="64" r="3.5" fill="#fff0cc" />
+          <circle cx="158" cy="62" r="3.5" fill="#fff0cc" />
+          <circle cx="110" cy="34" r="4" fill="#fff0cc" />
+        </svg>
+      </div>
+      <div class="proposal-question">تتجوزيني يا ملك 💍</div>
+      <button type="button" class="proposal-close" onclick="closeProposal()">حفظ اللحظة 🤍</button>
+    </div>
   </div>
 
   <audio id="bgMusic" src="./song.mp3" preload="metadata" loop></audio>
@@ -316,20 +650,19 @@
   <script>
     let opened = false;
     let fadeTimer = null;
-    let currentBlobUrl = null;
     const PASSWORD = "9/12/2026";
 
     (function makeBokeh() {
       const layer = document.getElementById('bokehLayer');
-      const colors = ['#c59b5f', '#edd4a8', '#7a2636', '#d8c6a8', '#7c5625'];
+      const colors = ['#d6a862', '#f3dfb8', '#8a2b3c', '#e2cfa9', '#996c2d'];
       for (let i = 0; i < 10; i++) {
         const b = document.createElement('div');
         b.className = 'bokeh';
-        const size = 90 + Math.random() * 140;
+        const size = 100 + Math.random() * 140;
         b.style.width = size + 'px'; b.style.height = size + 'px';
         b.style.left = Math.random() * 100 + '%'; b.style.top = Math.random() * 100 + '%';
         b.style.background = colors[i % colors.length];
-        b.style.animationDuration = (14 + Math.random() * 14) + 's';
+        b.style.animationDuration = (15 + Math.random() * 14) + 's';
         b.style.animationDelay = (-Math.random() * 10) + 's';
         layer.appendChild(b);
       }
@@ -342,8 +675,8 @@
         const s = document.createElement('span');
         s.className = 'star'; s.textContent = icons[Math.floor(Math.random() * icons.length)];
         s.style.left = Math.random() * 100 + '%'; s.style.top = Math.random() * 100 + '%';
-        s.style.fontSize = (8 + Math.random() * 12) + 'px';
-        s.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+        s.style.fontSize = (8 + Math.random() * 11) + 'px';
+        s.style.animationDuration = (3 + Math.random() * 2.5) + 's';
         s.style.animationDelay = (-Math.random() * 4) + 's';
         layer.appendChild(s);
       }
@@ -351,15 +684,15 @@
 
     (function makeParticles() {
       const layer = document.getElementById('particlesLayer');
-      const icons = ['❤️', '🤍', '✨', '♥'];
-      for (let i = 0; i < 16; i++) {
+      const icons = ['🤍', '✨', '♥'];
+      for (let i = 0; i < 14; i++) {
         const el = document.createElement('span');
         el.className = 'float-item'; el.textContent = icons[Math.floor(Math.random() * icons.length)];
         el.style.left = Math.random() * 100 + '%';
-        el.style.fontSize = (12 + Math.random() * 14) + 'px';
-        el.style.animationDuration = (11 + Math.random() * 12) + 's';
-        el.style.animationDelay = (-Math.random() * 14) + 's';
-        el.style.color = '#edd4a8';
+        el.style.fontSize = (11 + Math.random() * 11) + 'px';
+        el.style.animationDuration = (14 + Math.random() * 11) + 's';
+        el.style.animationDelay = (-Math.random() * 16) + 's';
+        el.style.color = '#f3dfb8';
         layer.appendChild(el);
       }
     })();
@@ -370,43 +703,47 @@
         d.className = 'gold-dust';
         d.style.left = Math.random() * 100 + '%';
         d.style.bottom = (-10 + Math.random() * 20) + '%';
-        d.style.animationDuration = (10 + Math.random() * 12) + 's';
+        d.style.animationDuration = (11 + Math.random() * 12) + 's';
         d.style.animationDelay = (-Math.random() * 16) + 's';
         document.body.appendChild(d);
       }
     })();
 
     function burstHearts(x, y) {
-      const icons = ['❤️', '✨', '🤍', '💖', '🌹'];
-      for (let i = 0; i < 24; i++) {
+      const icons = ['🤍', '✨', '💍', '♥'];
+      for (let i = 0; i < 20; i++) {
         const p = document.createElement('span');
         p.className = 'burst-item'; p.textContent = icons[Math.floor(Math.random() * icons.length)];
         p.style.left = x + 'px'; p.style.top = y + 'px';
-        const angle = (Math.PI * 2 * i) / 24 + (Math.random() * 0.25);
-        const dist = 75 + Math.random() * 145;
+        const angle = (Math.PI * 2 * i) / 20 + (Math.random() * 0.25);
+        const dist = 70 + Math.random() * 135;
         p.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
-        p.style.setProperty('--dy', Math.sin(angle) * dist - 20 + 'px');
-        p.style.setProperty('--rot', (Math.random() * 180 - 90) + 'deg');
+        p.style.setProperty('--dy', Math.sin(angle) * dist - 18 + 'px');
+        p.style.setProperty('--rot', (Math.random() * 120 - 60) + 'deg');
         document.body.appendChild(p);
-        setTimeout(() => p.remove(), 1550);
+        setTimeout(() => p.remove(), 1700);
       }
     }
 
+    function openProposal(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      burstHearts(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      document.getElementById('proposalOverlay').classList.add('show');
+    }
+    function closeProposal() {
+      document.getElementById('proposalOverlay').classList.remove('show');
+    }
+    function closeProposalBackdrop(e) {
+      if (e.target.id === 'proposalOverlay') closeProposal();
+    }
+
     const bgMusic = document.getElementById('bgMusic');
-    bgMusic.addEventListener('error', () => {
-      const fab = document.getElementById('musicFab');
-      fab.classList.add('show');
-      fab.textContent = 'الصوت تعذر 🎵';
-    });
 
     function startMusicWithFade() {
-      const fab = document.getElementById('musicFab');
       if (!bgMusic) return;
 
       bgMusic.volume = 0.0;
       bgMusic.play().then(() => {
-        fab.classList.add('show');
-        fab.textContent = 'إيقاف ⏸️';
         let vol = 0.0;
         clearInterval(fadeTimer);
         fadeTimer = setInterval(() => {
@@ -414,41 +751,7 @@
           bgMusic.volume = vol;
           if (vol >= 0.45) clearInterval(fadeTimer);
         }, 120);
-      }).catch(() => {
-        fab.classList.add('show');
-        fab.textContent = 'تشغيل ▶️';
-      });
-    }
-
-    function loadPickedSong(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const fab = document.getElementById('musicFab');
-      if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
-      currentBlobUrl = URL.createObjectURL(file);
-      bgMusic.src = currentBlobUrl;
-      bgMusic.load();
-      bgMusic.volume = 0.45;
-      bgMusic.play().then(() => {
-        fab.classList.add('show');
-        fab.textContent = 'إيقاف ⏸️';
-      }).catch(() => {
-        fab.classList.add('show');
-        fab.textContent = 'تشغيل ▶️';
-      });
-    }
-
-    function toggleMusic() {
-      const fab = document.getElementById('musicFab');
-      if (!bgMusic) return;
-
-      if (bgMusic.paused) {
-        bgMusic.play().catch(() => {});
-        fab.textContent = 'إيقاف ⏸️';
-      } else {
-        bgMusic.pause();
-        fab.textContent = 'تشغيل ▶️';
-      }
+      }).catch(() => {});
     }
 
     function revealLetter() {
@@ -465,7 +768,7 @@
 
       startMusicWithFade();
       box.classList.add('open');
-      status.textContent = 'كل حرف هنا ليكي يا نور عيني 🤍';
+      status.textContent = 'كل حرف هنا ليكي يا نور عيني';
 
       setTimeout(() => { stage.classList.add('vanish'); }, 700);
       setTimeout(() => {
